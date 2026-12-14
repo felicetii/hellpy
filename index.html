@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hellpy</title>
+<meta name="claude:search" content="Hellpy é um espaço gratuito de conversa e apoio emocional com IA, em português. A pessoa escreve livremente, sem cadastro, e a conversa acontece numa interface creme com detalhes amarelos e um brilho suave, parecida com um diário acolhedor. Inclui central de ajuda com CVV 188 e SAMU 192. Protótipo de frontend com IA simulada.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23F4C94F'/%3E%3Cpath d='M10.5 6v20M10.5 16a5.5 5.5 0 0 1 11 0v10' fill='none' stroke='%2329251A' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='21.5' r='2.4' fill='%2329251A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+  <meta name="description" content="Hellpy é um projeto de apoio conversacional em desenvolvimento, nascido de uma ideia criada no SENAI em 2019.">
+  <meta property="og:title" content="Hellpy — um espaço para conversar">
+  <meta property="og:description" content="Um projeto gratuito de conversa e apoio emocional, em desenvolvimento pela Axiomatex.">
+  <meta name="theme-color" content="#F6F1E4">
+</head>
+<body class="start">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mk" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#F4C94F"/><path d="M10.5 6v20M10.5 16a5.5 5.5 0 0 1 11 0v10" fill="none" stroke="#29251A" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="21.5" r="2.4" fill="#29251A"/></symbol></svg>
+<div class="glow" aria-hidden="true"></div>
+<div id="ban" role="status">Sem conexão com a internet. Sua conversa continua aqui; envie de novo quando voltar.</div>
+<header class="top">
+ <a class="logo" href="#inicio" aria-label="Hellpy, página inicial"><svg aria-hidden="true"><use href="#mk"/></svg><b>hellpy</b></a>
+ <button class="lk" id="apagar" hidden>Apagar conversa</button>
+ <button class="lk" id="tema" aria-label="Alternar tema claro e escuro">◐</button>
+ <a class="sos" href="#ajuda">Preciso de ajuda</a>
+</header>
+<div class="demo-banner" id="demo-banner" role="status"><strong>Demonstração pública.</strong> As respostas são simuladas no seu navegador. Não informe dados pessoais nem utilize esta versão em situações de emergência.</div>
+
+<main>
+<section class="view" id="v-app"><div class="app">
+ <div class="intro">
+  <h1>Ei, que bom ter você aqui.<span>Como você está se sentindo hoje?</span></h1>
+  <p>Pode falar sobre qualquer coisa. Não precisa organizar os pensamentos antes de começar.</p>
+ </div>
+ <div class="thread" id="thread" aria-live="polite"></div>
+ <div class="composer" id="comp">
+  <form class="field" id="f">
+   <textarea id="t" rows="2" placeholder="Escreva do jeito que vier…" aria-label="Sua mensagem"></textarea>
+   <button class="go" id="b" aria-label="Enviar" disabled></button>
+  </form>
+  <ul class="sg" aria-label="Sugestões opcionais para começar">
+   <li><button type="button" data-s="Quero desabafar. ">Quero desabafar</button></li>
+   <li><button type="button" data-s="Só quero conversar um pouco. ">Só quero conversar</button></li>
+   <li><button type="button" data-s="Preciso organizar meus pensamentos. ">Organizar meus pensamentos</button></li>
+   <li><button type="button" data-s="Não estou muito bem. ">Não estou muito bem</button></li>
+  </ul>
+  <p class="note">Demonstração sem cadastro: as mensagens ficam apenas nesta página e são apagadas ao sair.<br>O Hellpy ainda está em desenvolvimento e não substitui ajuda profissional. <a href="#privacidade">Privacidade</a> · <a href="#entrar">Contas em breve</a> · <a href="https://axiomatex.com" target="_blank" rel="noopener noreferrer">Axiomatex</a></p>
+ </div>
+</div></section>
+
+<section class="view" id="v-ajuda"><div class="wrap">
+ <h1>Central de ajuda</h1>
+ <p class="lead">Conversar com uma pessoa pode ajudar. Estes canais são independentes do Hellpy.</p>
+ <div class="urgent">Se existe risco imediato para você ou para alguém, ligue agora para o 192 (SAMU) ou o 190 (polícia). Se puder, procure uma pessoa de confiança perto de você.</div>
+ <div class="rows">
+  <div class="row"><a class="num" href="tel:188">188</a><h3>CVV, Centro de Valorização da Vida</h3><p>Apoio emocional e prevenção do suicídio, 24 horas, gratuito e sigiloso. Também por chat e e-mail em <a href="https://www.cvv.org.br/" target="_blank" rel="noopener noreferrer">cvv.org.br</a>.</p></div>
+  <div class="row"><a class="num" href="tel:192">192</a><h3>SAMU</h3><p>Emergência médica, inclusive crise de saúde mental com risco imediato à vida.</p></div>
+  <div class="row"><a class="num" href="tel:190">190</a><h3>Polícia Militar</h3><p>Violência, ameaça ou agressão acontecendo agora.</p></div>
+  <div class="row"><a class="num" href="tel:180">180</a><h3>Central de Atendimento à Mulher</h3><p>Orientação e denúncia de violência contra a mulher, 24 horas.</p></div>
+  <div class="row"><a class="num" href="tel:100">100</a><h3>Disque Direitos Humanos</h3><p>Denúncia de violência contra crianças, adolescentes, idosos e outros grupos.</p></div>
+  <div class="row"><a class="num" href="tel:193">193</a><h3>Bombeiros</h3><p>Resgate e emergências com risco físico.</p></div>
+  <div class="row"><span class="num" style="font:700 1.3rem var(--disp);background:none">CAPS e UPA</span><h3>Atendimento presencial</h3><p>O CAPS atende sofrimento psíquico intenso, e a UPA funciona 24 horas para urgências. Procure a unidade mais próxima.</p></div>
+ </div>
+ <p style="margin-top:1.5rem"><a href="#inicio">Voltar para o início</a></p>
+</div></section>
+
+<section class="view" id="v-privacidade"><div class="wrap">
+ <h1>Sua conversa, seu controle.</h1>
+ <p class="lead">O que o Hellpy faz, o que não faz e o que ninguém pode prometer.</p>
+ <h2>Esta demonstração</h2>
+  <p>Esta versão funciona com respostas simuladas diretamente no navegador. O texto digitado não é enviado a um modelo de IA nem salvo pelo servidor. Ao apagar a conversa ou fechar a página, o conteúdo temporário é descartado.</p>
+  <h2>Quando a IA real estiver disponível</h2>
+  <p>Uma versão futura poderá enviar o conteúdo da conversa a um provedor de inteligência artificial para processamento. Antes de habilitar esse recurso, o Hellpy deverá informar qual serviço será utilizado, quais dados serão tratados e quais condições de retenção se aplicam. O provedor definitivo ainda não foi selecionado.</p>
+  <h2>Contas, histórico e memória</h2>
+  <p>Cadastro, histórico e memória contextual ainda não estão disponíveis. Quando forem implementados, serão recursos opcionais, separados e controlados pela pessoa usuária. A memória deverá começar desligada.</p>
+  <h2>Limites do Hellpy</h2>
+ <p>É uma IA. Não faz diagnóstico, não indica remédios e não substitui psicólogos ou médicos. Se estiver difícil, a <a href="#ajuda">central de ajuda</a> reúne canais externos de atendimento humano.</p>
+</div></section>
+
+<section class="view" id="v-entrar"><div class="wrap">
+ <h1>Contas ainda não estão disponíveis.</h1>
+ <p class="lead">O acesso sem cadastro é o padrão. Contas são uma etapa futura.</p>
+ <span class="pill">Em desenvolvimento</span>
+ <h2>O que virá depois</h2>
+ <p>Login seguro, histórico opcional e memória contextual desligada por padrão. Nenhum desses recursos está ativo nesta demonstração.</p>
+ <p style="margin-top:1.5rem"><a href="#inicio">Continuar sem conta</a></p>
+</div></section>
+
+<section class="view" id="v-conta"><div class="wrap">
+ <h1>Preferências</h1>
+ <span class="pill">Em desenvolvimento</span>
+ <p class="lead">Histórico e memória não estão ativos nesta demonstração.</p>
+ <h2>Privacidade como padrão</h2>
+ <p>Quando houver contas, salvar histórico e ativar memória serão decisões independentes. A memória começará desligada e poderá ser consultada, editada e apagada.</p>
+ <p>Conversas apagadas também deverão remover as memórias derivadas, salvo preservação explícita autorizada pela pessoa usuária.</p>
+ <p><a href="#inicio">Voltar para a conversa</a></p>
+</div></section>
+</main>
+
+<dialog id="del" aria-labelledby="dt">
+ <h2 id="dt">Apagar esta conversa?</h2>
+ <p>Ela some da tela e não dá para recuperar. O Hellpy não guarda cópia.</p>
+ <div class="acts"><button class="btn" id="dy">Apagar conversa</button><button class="btn o" id="dn">Voltar</button></div>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script src="/client.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "hellpy",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "Hellpy — projeto de conversa e apoio conversacional em desenvolvimento.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node scripts/dev-server.js",
+    "dev": "node --watch scripts/dev-server.js",
+    "test": "node --test",
+    "check": "node --check scripts/dev-server.js && node --check lib/chat.js && node --check lib/config.js && node --check api/chat.js && node --check api/config.js && node --check client.js"
+  }
+}
